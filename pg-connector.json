@@ -1,0 +1,28 @@
+{
+    "name": "postgres-connector",
+    "config": {
+      "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+      "database.hostname": "host.docker.internal",
+      "database.port": "5432",
+      "database.user": "postgres",
+      "database.password": "postgres",
+      "database.dbname": "postgres",
+      "database.include.schema.changes": "true",
+      "database.serverTimezone": "Asia/Jakarta",
+      "driver.connectionTimeZone": "Asia/Jakarta",
+      "errors.max.retries": "-1",
+      "errors.retry.timeout": "600000",
+      "plugin.name": "pgoutput",
+      "slot.name": "debezium_store_slot",
+      "schema.include.list": ".*",
+      "retriable.restart.connector.wait.ms": "10000",
+      "snapshot.mode": "initial",
+      "table.include.list": ".*",
+      "topic.prefix": "pg-dbz",
+      "schema.history.internal.kafka.bootstrap.servers": "kafka:9092",
+      "schema.history.internal.kafka.topic": "schema-changes",
+      "offset.storage.kafka.topic": "debezium-connect-offsets",
+      "offset.flush.interval.ms": "10000"
+    }
+  }
+  
